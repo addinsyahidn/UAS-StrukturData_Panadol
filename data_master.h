@@ -48,23 +48,26 @@ vector<vector<Edge>> buatGraf() {
     vector<vector<Edge>> adj(10);
     auto tambahJalur = [&](int u, int v, int w) {
         adj[u].push_back({v, w});
-        adj[v].push_back({u, w}); 
+        adj[v].push_back({u, w}); // Graf tidak berarah (bolak-balik)
     };
 
-    tambahJalur(0, 1, 4); tambahJalur(0, 2, 6); tambahJalur(0, 3, 5);
-    tambahJalur(1, 4, 7); tambahJalur(1, 5, 3);
-    tambahJalur(2, 3, 2); tambahJalur(2, 5, 8);
+    tambahJalur(0, 1, 4);
+    tambahJalur(0, 2, 6);
+    tambahJalur(0, 3, 5);
+    tambahJalur(1, 4, 7);
+    tambahJalur(1, 5, 3);
+    tambahJalur(2, 3, 2);
     tambahJalur(3, 6, 4);
-    tambahJalur(4, 5, 4);
-    tambahJalur(5, 6, 6); tambahJalur(5, 8, 10);
     tambahJalur(6, 9, 3);
     tambahJalur(7, 8, 2);
     tambahJalur(8, 9, 6);
 
     tambahJalur(2, 6, 8);
     tambahJalur(3, 5, 6);
-    tambahJalur(4, 7, 5); tambahJalur(4, 8, 9);
-    tambahJalur(5, 7, 4); tambahJalur(5, 9, 10);
+    tambahJalur(4, 7, 5);
+    tambahJalur(4, 8, 9);
+    tambahJalur(5, 7, 4);
+    tambahJalur(5, 9, 10);
 
     return adj;
 }
