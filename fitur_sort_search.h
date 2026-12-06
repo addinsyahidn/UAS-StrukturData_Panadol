@@ -5,15 +5,9 @@
 #include <vector>
 #include <string>
 #include <algorithm>
+#include "data_master.h"
 
 using namespace std;
-
-struct Paket {
-    int id;
-    string nama;
-    string kategori;
-    int biaya;
-};
 
 void tampilkanPaket(vector<Paket> data) {
     if (data.empty()) {
