@@ -10,20 +10,9 @@
 
 using namespace std;
 
-// =====================================================================
-// FITUR 5 & 6: Penelusuran Jaringan Cabang & Rute Terpendek
-// Graf diambil dari buatGraf() di data_master.h (tak berarah, berbobot km)
-// =====================================================================
+const int TARIF_PER_KM = 4000; // Tarif: Rp 4.000/km
 
-const int TARIF_PER_KM = 4000;   // Tarif ongkos kirim: Rp 4.000 per km
-
-// ---------------------------------------------------------------------
-// Fungsi bantu
-// ---------------------------------------------------------------------
-
-// Mengambil daftar tetangga titik u, diurutkan dari nomor titik terkecil.
-// Tujuannya agar urutan BFS/DFS selalu sama dan mudah dicek manual.
-// (Pakai insertion sort sederhana; graf asli tidak diubah.)
+// Tetangga titik u, diurutkan dari nomor terkecil (insertion sort)
 inline vector<int> tetanggaTerurut(const vector<vector<Edge>>& graf, int u) {
     vector<int> hasil;
     for (const Edge& e : graf[u]) hasil.push_back(e.tujuan);
@@ -40,7 +29,7 @@ inline vector<int> tetanggaTerurut(const vector<vector<Edge>>& graf, int u) {
     return hasil;
 }
 
-// Mencetak urutan kunjungan, contoh: 0 -> 1 -> 2 -> 3
+// Cetak urutan kunjungan: 0 -> 1 -> 2 ...
 inline void cetakUrutan(const vector<int>& urutan) {
     for (int i = 0; i < (int)urutan.size(); i++) {
         if (i > 0) cout << " -> ";
@@ -49,7 +38,7 @@ inline void cetakUrutan(const vector<int>& urutan) {
     cout << "\n";
 }
 
-// Format angka menjadi Rupiah dengan titik ribuan, contoh: 28000 -> "Rp 28.000"
+// Format Rupiah: 28000 -> "Rp 28.000"
 inline string formatRupiahGraf(long long nilai) {
     string angka = to_string(nilai), hasil;
     int hitung = 0;
@@ -61,10 +50,7 @@ inline string formatRupiahGraf(long long nilai) {
     return "Rp " + hasil;
 }
 
-// ---------------------------------------------------------------------
-// FITUR 5a: BFS (Breadth-First Search) — memakai QUEUE
-// Mengunjungi titik level demi level (jangkauan terdekat dulu).
-// ---------------------------------------------------------------------
+// FITUR 5: Simulasi Penelusuran Jaringan Cabang (Traversal Graf - BFS)
 inline vector<int> bfs(const vector<vector<Edge>>& graf, int start) {
     int n = graf.size();
     vector<bool> dikunjungi(n, false);
@@ -75,14 +61,13 @@ inline vector<int> bfs(const vector<vector<Edge>>& graf, int start) {
     antrian.push(start);
 
     while (!antrian.empty()) {
-        int u = antrian.front();     // ambil titik paling depan
+        int u = antrian.front();
         antrian.pop();
         urutan.push_back(u);
 
-        // Masukkan semua tetangga yang belum dikunjungi ke antrian
         for (int v : tetanggaTerurut(graf, u)) {
             if (!dikunjungi[v]) {
-                dikunjungi[v] = true;   // tandai saat masuk antrian agar tidak dobel
+                dikunjungi[v] = true; // Tandai saat masuk antrian
                 antrian.push(v);
             }
         }
@@ -90,10 +75,7 @@ inline vector<int> bfs(const vector<vector<Edge>>& graf, int start) {
     return urutan;
 }
 
-// ---------------------------------------------------------------------
-// FITUR 5b: DFS (Depth-First Search) — memakai REKURSI
-// Menelusuri satu jalur sedalam mungkin, lalu mundur (backtrack).
-// ---------------------------------------------------------------------
+// FITUR 5: Simulasi Penelusuran Jaringan Cabang (Traversal Graf - DFS Rekursif)
 inline void dfsRekursif(const vector<vector<Edge>>& graf, int u,
                         vector<bool>& dikunjungi, vector<int>& urutan) {
     dikunjungi[u] = true;
@@ -101,7 +83,7 @@ inline void dfsRekursif(const vector<vector<Edge>>& graf, int u,
 
     for (int v : tetanggaTerurut(graf, u)) {
         if (!dikunjungi[v]) {
-            dfsRekursif(graf, v, dikunjungi, urutan);   // masuk lebih dalam
+            dfsRekursif(graf, v, dikunjungi, urutan); // Masuk lebih dalam
         }
     }
 }
@@ -113,7 +95,7 @@ inline vector<int> dfs(const vector<vector<Edge>>& graf, int start) {
     return urutan;
 }
 
-// Dipanggil dari menu main.cpp untuk Fitur 5
+// FITUR 5: Menu Penelusuran Jaringan Cabang (BFS & DFS dari Titik 0)
 inline void fiturPenelusuranJaringan() {
     vector<vector<Edge>> graf = buatGraf();
 
@@ -127,13 +109,7 @@ inline void fiturPenelusuranJaringan() {
     cetakUrutan(dfs(graf, 0));
 }
 
-// ---------------------------------------------------------------------
-// FITUR 6: Rute Terpendek — Algoritma DIJKSTRA
-// Versi sederhana O(V^2): tiap langkah pilih titik belum final
-// dengan jarak terkecil, lalu perbarui (relaksasi) tetangganya.
-// jarak[]  = jarak terpendek dari src ke tiap titik
-// parent[] = titik sebelumnya pada rute terpendek (untuk rekonstruksi)
-// ---------------------------------------------------------------------
+// FITUR 6: Hitung Rute Terpendek & Ongkos Kirim (Shortest Path - Dijkstra)
 inline void dijkstra(const vector<vector<Edge>>& graf, int src,
                      vector<int>& jarak, vector<int>& parent) {
     int n = graf.size();
@@ -141,25 +117,25 @@ inline void dijkstra(const vector<vector<Edge>>& graf, int src,
 
     jarak.assign(n, INF);
     parent.assign(n, -1);
-    vector<bool> sudahFinal(n, false);   // true = jarak terpendeknya sudah pasti
+    vector<bool> sudahFinal(n, false);
 
     jarak[src] = 0;
 
     for (int langkah = 0; langkah < n; langkah++) {
-        // 1. Cari titik belum final dengan jarak terkecil
+        // Pilih titik belum final dengan jarak terkecil
         int u = -1;
         for (int i = 0; i < n; i++) {
             if (!sudahFinal[i] && jarak[i] != INF && (u == -1 || jarak[i] < jarak[u])) {
                 u = i;
             }
         }
-        if (u == -1) break;     // sisa titik tidak terjangkau
+        if (u == -1) break; // Sisa titik tidak terjangkau
         sudahFinal[u] = true;
 
-        // 2. Relaksasi: cek apakah lewat u lebih dekat ke tetangga v
+        // Relaksasi tetangga
         for (const Edge& e : graf[u]) {
             int v = e.tujuan;
-            if (!sudahFinal[v] &&jarak[u] + e.jarak < jarak[v]) {
+            if (!sudahFinal[v] && jarak[u] + e.jarak < jarak[v]) {
                 jarak[v] = jarak[u] + e.jarak;
                 parent[v] = u;
             }
@@ -167,12 +143,12 @@ inline void dijkstra(const vector<vector<Edge>>& graf, int src,
     }
 }
 
-// Mencetak jalur dari src ke dest dengan menelusuri parent[] mundur
+// Cetak jalur dengan menelusuri parent[] mundur
 inline void cetakRute(const vector<int>& parent, int dest) {
     vector<int> jalur;
     for (int t = dest; t != -1; t = parent[t]) jalur.push_back(t);
 
-    // jalur masih terbalik (dest ... src), cetak dari belakang
+    // Jalur masih terbalik, cetak dari belakang
     for (int i = (int)jalur.size() - 1; i >= 0; i--) {
         cout << jalur[i];
         if (i > 0) cout << " -> ";
@@ -180,13 +156,13 @@ inline void cetakRute(const vector<int>& parent, int dest) {
     cout << "\n";
 }
 
-// Membaca nomor kota tujuan dengan validasi (0-9, tidak boleh huruf)
+// Input kota tujuan (validasi: angka 0-9)
 inline bool bacaTujuan(int jumlahTitik, int& tujuan) {
     cout << "Masukkan kota tujuan (0-" << jumlahTitik - 1 << "): ";
     int masukan;
     bool ok = (bool)(cin >> masukan);
-    cin.clear();                                            // pulihkan cin jika gagal
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');    // buang sisa baris
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
     if (!ok) {
         cout << "[!] Input harus berupa angka.\n";
@@ -200,7 +176,7 @@ inline bool bacaTujuan(int jumlahTitik, int& tujuan) {
     return true;
 }
 
-// Dipanggil dari menu main.cpp untuk Fitur 6
+// FITUR 6: Menu Rute Terpendek & Ongkos Kirim (dari Titik 0)
 inline void fiturOngkosKirim() {
     vector<vector<Edge>> graf = buatGraf();
     int n = graf.size();
