@@ -12,6 +12,7 @@ int main() {
     int pilihan = -1;
 
     while (pilihan != 0) {
+        system("cls");
         cout << "\n===== FASTTRACK LOGISTICS =====\n";
         cout << "1. Urutkan Daftar Paket (Sorting)\n";
         cout << "2. Cari Paket Berdasarkan ID (Hash)\n";
@@ -43,6 +44,7 @@ int main() {
             case 0: cout << "Terima kasih.\n";   break;
             default: cout << "[!] Pilihan tidak valid.\n";
         }
+        system("pause");
     }
 
     return 0;

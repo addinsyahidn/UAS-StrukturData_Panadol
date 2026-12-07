@@ -4,6 +4,7 @@
 #include <iostream>
 #include <vector>
 #include <queue>
+#include <climits>
 #include "data_master.h"
 
 using namespace std;
@@ -11,9 +12,8 @@ using namespace std;
 // FITUR 7: Perencanaan Jalur Distribusi Utama (Minimum Spanning Tree - Prim)
 void hitungMST(const vector<vector<Edge>>& graf) {
     int n = graf.size();
-    const int INF = 1e9;
 
-    vector<int> key(n, INF);
+    vector<int> key(n, INT_MAX);
     vector<int> parent(n, -1);
     vector<bool> inMST(n, false);
 
