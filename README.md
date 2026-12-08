@@ -2,7 +2,7 @@
 
 # UAS Praktikum Struktur Data - FastTrack Logistics
 
-**Nama Kelompok:** Panado  
+**Nama Kelompok:** Panadol  
 **KOM/LAB:** B / SD3 & SD4  
 
 ---
@@ -35,8 +35,8 @@
 ## Struktur Repository
 
 ```text
-UAS-StrukturData_[NamaKelompok]/
-├── README.md             # Dokumentasi proyek
+UAS-StrukturData_Panadol/
+├── README.md            # Dokumentasi proyek
 ├── main.cpp             # Program utama dan tampilan menu CLI
 ├── data_master.h        # Struct, inisialisasi 20 data paket, dan graf 10 titik (0-9)
 ├── fitur_hash.h         # Implementasi Hash Table (Fitur 2 & 4)
@@ -48,4 +48,4 @@ UAS-StrukturData_[NamaKelompok]/
 ## Video Presentasi & Demonstrasi
 
 Tonton penjelasan kode, pembagian tugas, dan demonstrasi lengkap aplikasi melalui tautan YouTube berikut:  
-🔗 **[Tonton Video Presentasi Kelompok di YouTube]([Tempel Link YouTube Kalian Di Sini])**
+🔗 **https://youtu.be/u-lAr7FzRsw**
