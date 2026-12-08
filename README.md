@@ -11,10 +11,10 @@
 
 | No | Nama Lengkap | NIM | Pembagian Tugas |
 | :--- | :--- | :--- | :--- |
-| 1 | Muhammad Fadlan Nasution | 251401017 | Fitur 2 (Hash Table Paket) & Fitur 4 (Manajemen Manifest & Riwayat Transaksi) |
-| 2 | Addin Syahid Nugraha | 251401068 | Fitur 7 (Minimum Spanning Tree) & Integrasi Menu Utama (`main.cpp`) |
-| 3 | Owen Liandra | 251401095 | Fitur 1 (Sorting) & Fitur 3 (Searching) |
-| 4 | Ibnu Ad'ha Hasibuan | 251401116 | Fitur 5 (Traversal Graf BFS & DFS) & Fitur 6 (Shortest Path & Ongkir) |
+| 1 | Muhammad Fadlan Nasution | 251401017 | fitur_hash.h (Fitur 2 & Fitur 4) |
+| 2 | Addin Syahid Nugraha | 251401068 | fitur_mst.h (Fitur 7) |
+| 3 | Owen Liandra | 251401095 | fitur_sort_search.h (Fitur 1 & Fitur 3) |
+| 4 | Ibnu Ad'ha Hasibuan | 251401116 | fitur_graf.h(Fitur 5 & Fitur 6) |
 ---
 
 ## Deskripsi Program
